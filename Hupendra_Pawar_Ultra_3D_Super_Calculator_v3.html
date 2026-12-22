@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f8"><meta name="application-name" content="Hupendra Pawar Calculator"><title>Hupendra Pawar | Ultra 3D Super Calculator</title>
+<style>
+:root{--bg:#eef1f6;--panel:#ffffff;--panel2:#f8f9fc;--line:#d5dce8;--txt:#0f172a;--muted:#475569;--a:#ff6b35;--b:#0d9488;--danger:#ef4444;--eq:#0d9488}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:radial-gradient(circle at 50% 0%,#ffffff 0%,#e6ebf4 52%,#d2dae8 100%);
+  color:var(--txt);
+  font:15px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,ui-sans-serif,system-ui,Arial;
+  padding:18px;letter-spacing:.1px;min-height:100vh;
+}
+.app{max-width:1180px;margin:auto}
+button,.btn{
+  border:1.5px solid #ffffff;
+  background:linear-gradient(155deg,#ffffff 0%,#f0f4fa 65%,#dfe6f2 100%);
+  color:var(--txt);border-radius:14px;padding:11px 14px;font-weight:700;cursor:pointer;
+  transition:transform .09s cubic-bezier(.2,.8,.2,1),box-shadow .12s ease,background .12s ease;
+}
+.view{display:none}.view.active{display:block}
+.display{background:transparent;border:0;border-radius:18px;padding:18px;text-align:right;min-height:128px}
+.expr{color:var(--muted);min-height:22px;overflow-wrap:anywhere}
+.answer{font-size:clamp(30px,6vw,48px);overflow-wrap:anywhere}
+.smallbtn{padding:7px 10px;font-size:12px}.muted{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+
+/* ---- 1000% EXTREME 3D POP-OUT WHITE GLASSMORPHISM + LUMINOUS GLOW ---- */
+.phone{
+  max-width:430px;margin:0 auto;
+  background:linear-gradient(165deg,rgba(255,255,255,0.96) 0%,rgba(244,247,252,0.88) 45%,rgba(226,233,245,0.92) 100%);
+  border:2.5px solid #ffffff;
+  border-radius:42px;padding:16px 12px 28px;
+  backdrop-filter:blur(36px);-webkit-backdrop-filter:blur(36px);
+  transform:perspective(1400px) rotateX(3deg) translateZ(20px);
+  transform-style:preserve-3d;
+  box-shadow:
+    inset 0 4px 6px #ffffff,
+    inset 0 -8px 16px rgba(148,163,184,0.45),
+    0 14px 0 #cbd5e1,
+    0 22px 0 #94a3b8,
+    0 38px 65px rgba(15,23,42,0.38),
+    0 0 45px rgba(255,255,255,0.95);
+  position:relative;overflow:visible;
+}
+.topbar{display:flex;align-items:center;gap:8px;padding:6px 6px;transform:translateZ(28px)}
+.topbar h2{margin:0 0 0 6px;font-size:21px;color:#0f172a;text-shadow:0 2px 0 #ffffff,0 4px 10px rgba(15,23,42,0.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{
+  width:46px;height:46px;min-width:46px;border-radius:50%;padding:0;
+  background:linear-gradient(155deg,#ffffff 0%,#eef2f9 55%,#dce3f0 100%);
+  border:2px solid #ffffff;
+  box-shadow:
+    inset 0 3px 4px #ffffff,
+    0 6px 0 #b8c4d6,
+    0 12px 20px rgba(15,23,42,0.28),
+    0 0 18px rgba(255,255,255,0.9);
+  display:grid;place-items:center;color:#0f172a;
+}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ic:active{
+  transform:translateY(5px) scale(.94);
+  background:linear-gradient(155deg,#ffffff,#e0f2fe);
+  box-shadow:
+    inset 0 2px 6px rgba(15,23,42,0.25),
+    0 1px 0 #b8c4d6,
+    0 0 30px rgba(56,189,248,0.85),
+    0 0 45px #ffffff;
+}
+.ic.on{
+  color:#ffffff;
+  background:linear-gradient(155deg,#38bdf8 0%,#0284c7 60%,#0369a1 100%);
+  border-color:#ffffff;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.85),
+    0 6px 0 #075985,
+    0 12px 22px rgba(2,132,199,0.45),
+    0 0 26px rgba(56,189,248,0.85);
+}
+
+/* Deep Recessed 3D Screen Well */
+.phone .display{
+  background:linear-gradient(175deg,#e2e8f2 0%,#f8fafc 42%,#ffffff 100%);
+  border:2px solid #ffffff;
+  border-radius:26px;
+  margin:8px 4px 16px;
+  min-height:170px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:14px 18px 16px;
+  box-shadow:
+    inset 0 8px 18px rgba(15,23,42,0.18),
+    inset 0 -3px 6px #ffffff,
+    0 4px 12px rgba(255,255,255,0.9);
+}
+.phone .expr{font-size:21px;color:#475569;font-weight:600;text-shadow:0 1px 0 #ffffff}
+.phone .answer{
+  font-size:clamp(42px,13vw,68px);font-weight:800;line-height:1.1;word-break:break-all;
+  color:#0f172a;
+  text-shadow:0 3px 0 #ffffff,0 8px 18px rgba(15,23,42,0.22);
+}
+
+/* Ultra Pop-Out 3D Keys */
+.phone .keypad,.numpad{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:13px;padding:4px 6px 8px;margin:0;
+  transform-style:preserve-3d;
+}
+.phone .keypad button,.numpad button{
+  aspect-ratio:1;min-height:0;padding:0;border-radius:50%;
+  border:2.2px solid #ffffff;
+  background:linear-gradient(155deg,#ffffff 0%,#f1f5fb 48%,#dce4f2 100%);
+  transform:translateZ(26px);
+  box-shadow:
+    inset 0 4px 5px #ffffff,
+    inset 0 -4px 7px rgba(148,163,184,0.45),
+    0 9px 0 #b8c5d9,
+    0 15px 24px rgba(15,23,42,0.34),
+    0 0 20px rgba(255,255,255,0.95);
+  color:#0f172a;font-size:clamp(24px,7.5vw,32px);font-weight:800;
+  text-shadow:0 2px 0 #ffffff,0 4px 8px rgba(15,23,42,0.16);
+}
+.phone .keypad button.op{
+  background:linear-gradient(155deg,#ffffff 0%,#e0f2fe 50%,#bae6fd 100%);
+  border-color:#ffffff;
+  color:#0369a1;
+  box-shadow:
+    inset 0 4px 5px #ffffff,
+    inset 0 -4px 7px rgba(14,165,233,0.28),
+    0 9px 0 #7dd3fc,
+    0 16px 26px rgba(2,132,199,0.32),
+    0 0 24px rgba(186,230,253,0.95);
+}
+.phone .keypad button.clr,.numpad button.clr{
+  color:#dc2626;
+  background:linear-gradient(155deg,#ffffff 0%,#fee2e2 52%,#fecaca 100%);
+  border-color:#ffffff;
+  box-shadow:
+    inset 0 4px 5px #ffffff,
+    inset 0 -4px 7px rgba(239,68,68,0.28),
+    0 9px 0 #fca5a5,
+    0 16px 26px rgba(220,38,38,0.3),
+    0 0 24px rgba(254,202,202,0.95);
+}
+.phone .keypad button.eq{
+  background:linear-gradient(155deg,#5eead4 0%,#14b8a6 48%,#0f766e 100%);
+  border-color:#ffffff;
+  color:#ffffff;
+  text-shadow:0 2px 4px rgba(0,0,0,0.35),0 0 14px rgba(255,255,255,0.7);
+  box-shadow:
+    inset 0 4px 5px rgba(255,255,255,0.85),
+    inset 0 -4px 8px rgba(13,148,136,0.65),
+    0 9px 0 #115e59,
+    0 18px 28px rgba(13,148,136,0.48),
+    0 0 28px rgba(94,234,212,0.9);
+}
+.phone .keypad button:active,.numpad button:active{
+  transform:translateY(8px) translateZ(6px) scale(.94);
+  background:linear-gradient(155deg,#ffffff 0%,#e0f2fe 100%);
+  border-color:#ffffff;
+  box-shadow:
+    inset 0 3px 10px rgba(15,23,42,0.22),
+    0 1px 0 #b8c5d9,
+    0 0 38px rgba(56,189,248,0.95),
+    0 0 65px #ffffff;
+}
+.phone .keypad button.clr:active,.numpad button.clr:active{
+  background:linear-gradient(155deg,#ffffff 0%,#fecaca 100%);
+  box-shadow:
+    inset 0 3px 10px rgba(185,28,28,0.25),
+    0 1px 0 #fca5a5,
+    0 0 38px rgba(248,113,113,0.95),
+    0 0 65px #ffffff;
+}
+.phone .keypad button.eq:active{
+  background:linear-gradient(155deg,#99f6e4 0%,#14b8a6 100%);
+  box-shadow:
+    inset 0 3px 10px rgba(17,94,89,0.35),
+    0 1px 0 #115e59,
+    0 0 44px rgba(45,212,191,1),
+    0 0 70px #ffffff;
+}
+
+.sci{padding:0 8px 14px}.sci[hidden],[hidden]{display:none!important}
+.sci .grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;display:grid}
+.sci button{
+  background:linear-gradient(155deg,#ffffff,#e8eef8);
+  border:1.5px solid #ffffff;
+  border-radius:14px;
+  box-shadow:inset 0 2px 2px #ffffff,0 5px 0 #bcc7d9,0 8px 14px rgba(15,23,42,0.2),0 0 12px #ffffff;
+  color:#0f172a;
+}
+.sci button:active{
+  transform:translateY(4px) scale(.94);
+  box-shadow:0 1px 0 #bcc7d9,0 0 26px rgba(56,189,248,0.85);
+}
+
+/* ---- Samsung One UI Style History Drawer (White 3D Glass) ---- */
+.sam-hist{
+  position:absolute;left:0;right:0;bottom:0;top:64px;z-index:25;
+  background:linear-gradient(170deg,rgba(255,255,255,0.98) 0%,rgba(238,243,251,0.99) 100%);
+  backdrop-filter:blur(36px);-webkit-backdrop-filter:blur(36px);
+  border-top:2px solid #ffffff;
+  border-radius:30px 30px 42px 42px;
+  box-shadow:inset 0 3px 6px #ffffff,0 -12px 35px rgba(15,23,42,0.22);
+  display:flex;flex-direction:column;transform:translateZ(90px);
+  padding:14px 18px 22px;
+  animation:slideUp .2s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sam-hist-list{flex:1;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+.sam-hist-empty{height:100%;display:grid;place-items:center;color:#64748b;font-size:16px;font-weight:600}
+.sam-item{
+  padding:14px 14px;margin-bottom:10px;
+  border:2px solid #ffffff;
+  background:linear-gradient(155deg,#ffffff,#edf2fa);
+  box-shadow:inset 0 2px 3px #ffffff,0 6px 0 #cbd5e1,0 10px 18px rgba(15,23,42,0.16);
+  text-align:right;cursor:pointer;border-radius:18px;transition:all .12s;
+}
+.sam-item:active{
+  transform:translateY(4px) scale(.97);
+  box-shadow:0 1px 0 #cbd5e1,0 0 24px rgba(56,189,248,0.75);
+}
+.sam-q{font-size:17px;color:#475569;margin-bottom:4px;word-break:break-all;font-weight:600}
+.sam-a{font-size:24px;font-weight:800;color:#0f172a;word-break:break-all}
+.sam-clear-wrap{padding-top:14px;display:flex;justify-content:center}
+.sam-clear{
+  width:78%;padding:13px 20px;border-radius:28px;
+  border:2px solid #ffffff;
+  background:linear-gradient(155deg,#ffffff,#e2e8f4);
+  box-shadow:inset 0 2px 3px #ffffff,0 6px 0 #b8c5d9,0 12px 20px rgba(15,23,42,0.22);
+  color:#0f172a;font-size:16px;font-weight:800;
+}
+.sam-clear:active{
+  transform:translateY(5px) scale(.95);
+  box-shadow:0 1px 0 #b8c5d9,0 0 28px rgba(56,189,248,0.85);
+}
+
+/* ---- Unit Measurement Tabs & Converter ---- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 4px 14px;border-bottom:1.5px solid rgba(148,163,184,0.3);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  background:linear-gradient(155deg,#ffffff,#e8eef8);
+  border:1.5px solid #ffffff;
+  border-radius:24px;padding:9px 16px;color:#334155;font-size:14px;font-weight:800;white-space:nowrap;
+  box-shadow:0 4px 0 #cbd5e1,0 8px 14px rgba(15,23,42,0.14);
+}
+.tabs button.on{
+  background:linear-gradient(155deg,#38bdf8,#0284c7);
+  border-color:#ffffff;color:#ffffff;
+  box-shadow:0 4px 0 #075985,0 8px 18px rgba(2,132,199,0.35),0 0 18px rgba(56,189,248,0.7);
+}
+.tabs button:active{transform:translateY(3px) scale(.95)}
+
+.crow{padding:14px 14px 8px;border-bottom:1.5px solid rgba(148,163,184,0.3);position:relative}
+.cu{background:transparent;border:0;padding:4px 8px;border-radius:12px;font-size:20px;font-weight:800;color:#0f172a;display:flex;gap:10px;align-items:center}
+.cu:after{content:"";border:7px solid transparent;border-top:9px solid #0f172a;border-bottom:0}
+.cv{text-align:right;font-size:clamp(32px,9.5vw,44px);font-weight:700;min-height:70px;line-height:70px;word-break:break-all;cursor:pointer;white-space:nowrap;overflow:hidden;border-radius:14px;padding:0 6px;color:#0f172a}
+.cv small{font-size:20px;font-weight:800;margin-left:8px;color:#475569}
+.crow.act .cv .num{border-right:3px solid #0284c7;padding-right:4px}
+
+.umenu{
+  position:absolute;left:10px;top:54px;z-index:20;transform:translateZ(90px);
+  background:rgba(255,255,255,0.98);
+  border:2px solid #ffffff;color:#0f172a;
+  border-radius:26px;padding:10px 0;min-width:270px;max-height:360px;overflow:auto;
+  box-shadow:0 12px 0 #cbd5e1,0 24px 48px rgba(15,23,42,0.32);
+}
+.umenu div{padding:13px 22px;font-size:17px;font-weight:700;display:flex;justify-content:space-between;gap:16px;cursor:pointer}
+.umenu div:active{background:#e0f2fe}
+.umenu .sel{color:#0284c7}
+
+.numpad{margin-top:16px}
+.numpad .arrow{
+  background:linear-gradient(155deg,#fdba74 0%,#f97316 55%,#c2410c 100%);
+  border-color:#ffffff;
+  box-shadow:inset 0 4px 5px rgba(255,255,255,0.8),0 9px 0 #9a3412,0 16px 26px rgba(194,65,12,0.38),0 0 22px rgba(251,146,60,0.85);
+  color:#ffffff;
+}
+.numpad .arrow:active{
+  transform:translateY(8px) scale(.94);
+  box-shadow:0 1px 0 #9a3412,0 0 38px rgba(251,146,60,1);
+}
+.numpad .dim{opacity:.28;pointer-events:none}
+
+
+@media(max-width:430px){body{padding:8px 4px 18px}.phone{border-radius:32px}}
+</style></head>
+<body><main class="app">
+<section id="calculator" class="view active">
+<div class="phone">
+  <div class="topbar">
+    <button class="ic" id="histBtn" aria-label="History"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 3-6.5"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg></button>
+    <span style="flex:1"></span>
+    <button class="ic" id="unitBtn" aria-label="Unit measurement"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5" transform="rotate(-45 12 12)"/><path d="M9 9l1.5 1.5M11.5 6.5L13 8M6.5 11.5L8 13M14 4l1.5 1.5"/></svg></button>
+    <button class="ic" id="sciBtn" aria-label="Scientific"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M7 12.5l2 2.5 4-6h3"/></svg></button>
+  </div>
+  <div class="display"><div class="expr" id="expr"></div><div class="answer" id="ans">0</div></div>
+  <div class="sci" id="sciPanel" hidden>
+    <div class="row" style="margin-bottom:8px">
+      <button class="smallbtn" id="deg">DEG</button>
+      <button class="smallbtn" id="memClear">MC</button>
+      <button class="smallbtn" id="memRecall">MR</button>
+      <button class="smallbtn" id="memAdd">M+</button>
+      <button class="smallbtn" id="copy">Copy</button>
+    </div>
+    <div class="grid" id="scienceKeys"></div>
+  </div>
+  <div class="keypad" id="keys"></div>
+  <div class="sam-hist" id="histCard" hidden>
+    <div class="sam-hist-list" id="history"><div class="sam-hist-empty">No history</div></div>
+    <div class="sam-clear-wrap"><button id="clearHist" class="sam-clear">Clear history</button></div>
+  </div>
+</div>
+</section>
+
+<section id="units" class="view">
+<div class="phone">
+  <div class="topbar">
+    <button class="ic" id="unitBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Unit measurement</h2>
+  </div>
+  <div class="tabs" id="uTabs"></div>
+  <div id="convBody"></div>
+  <div class="numpad" id="uPad"></div>
+</div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let expression='',last=0,mem=0,deg=true,history=[],fresh=false;
+const keyList=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','()','0','.','='];
+$('keys').innerHTML=keyList.map(k=>`<button class="${['÷','×','−','+','%'].includes(k)?'op':''} ${k==='='?'eq':''} ${k==='C'||k==='⌫'?'clr':''}" data-k="${k}">${k}</button>`).join('');
+$('scienceKeys').innerHTML=['π','e','^','sin(','cos(','tan(','asin(','acos(','atan(','sqrt(','cbrt(','log(','ln(','abs(','floor(','ceil(','round(','fact(','1/','x²','exp(','Ans'].map(k=>`<button class="smallbtn" data-s="${k}">${k}</button>`).join('');
+
+function show(){$('expr').textContent=expression;$('ans').textContent=expression||'0';}
+function format(n){if(!Number.isFinite(n))throw Error('Invalid result');return Number(n.toPrecision(12)).toLocaleString('en-IN',{maximumFractionDigits:6});}
+function fact(n){if(n<0||n>170||!Number.isInteger(n))throw Error('Factorial: 0 to 170');let v=1;for(let i=2;i<=n;i++)v*=i;return v}
+function calc(src){
+  if(!src||!src.trim())return 0;
+  let s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
+    .replace(/(\d|\)|π|e)\s*(?=\(|π|e|Ans|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log|ln|abs|floor|ceil|round|fact|exp)/g,'$1*')
+    .replace(/\)\s*(?=\d)/g,')*')
+    .replace(/π/g,'PI').replace(/\bAns\b/g,String(last)).replace(/\be\b/g,'E').replace(/\^/g,'**').replace(/(^|[(*\/+\-])-(\d+(?:\.\d+)?|PI|E)\*\*/g,'$1-1*$2**').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+  if(!/^[0-9+\-*/().,\sA-Za-z_*]+$/.test(s))throw Error('Invalid input');
+  const allowed={PI:Math.PI,E:Math.E,sin:x=>Math.sin(deg?x*Math.PI/180:x),cos:x=>Math.cos(deg?x*Math.PI/180:x),tan:x=>Math.tan(deg?x*Math.PI/180:x),asin:x=>Math.asin(x)*(deg?180/Math.PI:1),acos:x=>Math.acos(x)*(deg?180/Math.PI:1),atan:x=>Math.atan(x)*(deg?180/Math.PI:1),sqrt:Math.sqrt,cbrt:Math.cbrt,log:Math.log10,ln:Math.log,abs:Math.abs,floor:Math.floor,ceil:Math.ceil,round:Math.round,fact,exp:Math.exp};
+  if(/\b(?!PI\b|E\b|sin\b|cos\b|tan\b|asin\b|acos\b|atan\b|sqrt\b|cbrt\b|log\b|ln\b|abs\b|floor\b|ceil\b|round\b|fact\b|exp\b)[A-Za-z_]+\b/.test(s))throw Error('Unknown function');
+  return Function(...Object.keys(allowed),'"use strict";return ('+s+')')(...Object.values(allowed));
+}
+function insert(k){if(fresh&&!/^[+\-*/×÷−^%]/.test(k))expression='';fresh=false;expression+=k;show()}
+function renderHist(){
+  if(!history.length){$('history').innerHTML='<div class="sam-hist-empty">No history</div>';return;}
+  $('history').innerHTML=history.map((h,i)=>`<div class="sam-item" data-hi="${i}"><div class="sam-q">${h.q}</div><div class="sam-a">=${h.a}</div></div>`).join('');
+}
+function solve(){
+  if(!expression.trim())return;
+  try{let o=(expression.match(/\(/g)||[]).length-(expression.match(/\)/g)||[]).length;if(o>0)expression+=')'.repeat(o);let v=calc(expression);last=v;history.unshift({q:expression,a:format(v),raw:String(v)});history=history.slice(0,80);renderHist();$('expr').textContent=expression+' =';expression=String(Number(v.toPrecision(12)));fresh=true;$('ans').textContent=format(v);}catch(e){$('expr').textContent=e.message}
+}
+$('history').onclick=e=>{let it=e.target.closest('.sam-item');if(!it)return;let h=history[+it.dataset.hi];if(!h)return;if(fresh)expression='';fresh=false;expression+=h.raw;$('histCard').hidden=true;$('histBtn').classList.remove('on');show()};
+$('keys').onclick=e=>{let k=e.target.dataset.k;if(!k)return;if(k==='C'){expression='';fresh=false}else if(k==='()'){let o=(expression.match(/\(/g)||[]).length,c=(expression.match(/\)/g)||[]).length;insert(o>c&&/[\d.)πe%]$/.test(expression)?')':'(');return}else if(k==='⌫'){expression=expression.slice(0,-1);fresh=false}else if(k==='='){solve();return}else insert(k);show()};
+$('scienceKeys').onclick=e=>{
+  let k=e.target.dataset.s;if(!k)return;
+  if(k==='Ans'||['π','e','^'].includes(k))insert(k);
+  else if(k==='x²'){fresh=false;expression=expression?expression.replace(/(\d+(?:\.\d+)?|\([^()]+\)|π|e|Ans)$/,'($1)^2'):'('+last+')^2';}
+  else if(k==='1/'){fresh=false;expression=expression?expression.replace(/(\d+(?:\.\d+)?|\([^()]+\)|π|e|Ans)$/,'1/($1)'):'1/('+last+')';}
+  else if(k.endsWith('('))insert(k);
+  else expression=k+'('+(expression||last)+')';
+  show();
+};
+$('deg').onclick=()=>{deg=!deg;$('deg').textContent=deg?'DEG':'RAD'};
+$('memClear').onclick=()=>mem=0;$('memRecall').onclick=()=>insert(String(mem));$('memAdd').onclick=()=>{try{mem+=calc(expression||'0')}catch{}};
+$('copy').onclick=()=>navigator.clipboard?.writeText($('ans').textContent).catch(()=>{});
+$('clearHist').onclick=()=>{history=[];renderHist()};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(/^[0-9.]$/.test(e.key))insert(e.key);else if('+-*/()%^'.includes(e.key))insert(e.key);else if(e.key==='Enter'){e.preventDefault();solve()}else if(e.key==='Backspace'){expression=expression.slice(0,-1);fresh=false;show()}else if(e.key==='Escape'){expression='';fresh=false;show()}});
+
+$('sciBtn').onclick=()=>{let h=$('sciPanel').hidden;$('sciPanel').hidden=!h;$('sciBtn').classList.toggle('on',h);if(h){$('histCard').hidden=true;$('histBtn').classList.remove('on')}};
+$('histBtn').onclick=()=>{let h=$('histCard').hidden;$('histCard').hidden=!h;$('histBtn').classList.toggle('on',h);if(h){$('sciPanel').hidden=true;$('sciBtn').classList.remove('on')}};
+const goView=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id))};
+$('unitBtn').onclick=()=>goView('units');$('unitBack').onclick=()=>goView('calculator');
+
+/* ============================================================================
+   UNIT MEASUREMENT SUITE (106 CATEGORIES)
+   ============================================================================ */
+(function(){
+const cats=[
+  ['area','Area'],['length','Length'],['temp','Temperature'],['volume','Volume'],
+  ['mass','Mass'],['data','Data'],['speed','Speed'],['time','Time'],
+  ['pressure','Pressure'],['energy','Energy'],['power','Power'],['force','Force'],
+  ['angle','Angle'],['frequency','Frequency'],['fuel','Fuel Economy'],['density','Density']
+];
+
+const UD={
+  area:[['bigha','Bigha (bigha)','Bigha','bigha',2529.285264],['gaj','Square yards / Gaj (yd²)','Square yards','yd²',0.83612736],['km2','Square kilometres (km²)','Square kilometres','km²',1e6],['mi2','Square miles (mi²)','Square miles','mi²',2589988.110336],['ac','Acres (ac)','Acres','ac',4046.8564224],['a','Ares (a)','Ares','a',100],['ha','Hectares (ha)','Hectares','ha',10000],['cm2','Square centimetres (cm²)','Square centimetres','cm²',1e-4],['ft2','Square feet (ft²)','Square feet','ft²',0.09290304],['in2','Square inches (in²)','Square inches','in²',0.00064516],['m2','Square metres (m²)','Square metres','m²',1]],
+  length:[['um','Micrometres (µm)','Micrometres','µm',1e-6],['mm','Millimetres (mm)','Millimetres','mm',.001],['cm','Centimetres (cm)','Centimetres','cm',.01],['m','Metres (m)','Metres','m',1],['km','Kilometres (km)','Kilometres','km',1000],['in','Inches (in)','Inches','in',.0254],['ft','Feet (ft)','Feet','ft',.3048],['yd','Yards (yd)','Yards','yd',.9144],['mi','Miles (mi)','Miles','mi',1609.344],['nm','Nautical miles (NM)','Nautical miles','NM',1852],['mil','Mils (mil)','Mils','mil',2.54e-5],['ly','Light-years (ly)','Light-years','ly',9.46073047e15]],
+  temp:[['C','Celsius (°C)','Celsius','°C'],['F','Fahrenheit (°F)','Fahrenheit','°F'],['K','Kelvin (K)','Kelvin','K'],['R','Rankine (°R)','Rankine','°R']],
+  volume:[['usqt','US quarts (qt)','US quarts','qt',0.946352946],['uspt','US pints (pt)','US pints','pt',0.473176473],['cup','US cups (cup)','US cups','cup',0.2365882365],['tbsp','Tablespoons (tbsp)','Tablespoons','tbsp',0.01478676478],['tsp','Teaspoons (tsp)','Teaspoons','tsp',0.00492892159],['floz','US fluid ounces (fl oz)','US fluid ounces','fl oz',0.0295735296],['ukgal','UK gallons (gal)','UK gallons','gal',4.54609],['usgal','US gallons (gal)','US gallons','gal',3.785411784],['L','Litres (L)','Litres','L',1],['mL','Millilitres (mL)','Millilitres','mL',.001],['cc','Cubic centimetres (cm³)','Cubic centimetres','cm³',.001],['m3','Cubic metres (m³)','Cubic metres','m³',1000],['in3','Cubic inches (in³)','Cubic inches','in³',0.016387064],['ft3','Cubic feet (ft³)','Cubic feet','ft³',28.316846592]],
+  mass:[['q','Quintal (q)','Quintal','q',100],['mg','Milligrams (mg)','Milligrams','mg',1e-6],['tola','Tola (tola)','Tola','tola',0.0116638038],['ct','Carats (ct)','Carats','ct',0.0002],['st','Stones (st)','Stones','st',6.35029318],['t','Metric Tons (t)','Metric Tons','t',1000],['uk','UK tons (long t)','UK tons','t',1016.0469088],['us','US tons (short t)','US tons','t',907.18474],['lb','Pounds (lb)','Pounds','lb',0.45359237],['oz','Ounces (oz)','Ounces','oz',0.028349523125],['kg','Kilograms (kg)','Kilograms','kg',1],['g','Grams (g)','Grams','g',.001]],
+  data:[['bit','Bits (bit)','Bits','bit',0.125],['B','Bytes (B)','Bytes','B',1],['KB','Kilobytes (KB)','Kilobytes','KB',1e3],['MB','Megabytes (MB)','Megabytes','MB',1e6],['GB','Gigabytes (GB)','Gigabytes','GB',1e9],['TB','Terabytes (TB)','Terabytes','TB',1e12],['PB','Petabytes (PB)','Petabytes','PB',1e15],['KiB','Kibibytes (KiB)','Kibibytes','KiB',1024],['MiB','Mebibytes (MiB)','Mebibytes','MiB',1048576],['GiB','Gibibytes (GiB)','Gibibytes','GiB',1073741824]],
+  speed:[['mach','Mach (Ma)','Mach','Ma',340.29],['c','Speed of light (c)','Speed of light','c',299792458],['mps','Metres per second (m/s)','Metres per second','m/s',1],['kmh','Kilometres per hour (km/h)','Kilometres per hour','km/h',1/3.6],['mph','Miles per hour (mph)','Miles per hour','mph',.44704],['ips','Inches per second (in/s)','Inches per second','in/s',.0254],['fps','Feet per second (ft/s)','Feet per second','ft/s',.3048],['kn','Knots (kn)','Knots','kn',.514444]],
+  time:[['us','Microseconds (µs)','Microseconds','µs',1e-6],['ms','Milliseconds (ms)','Milliseconds','ms',.001],['s','Seconds (s)','Seconds','s',1],['min','Minutes (min)','Minutes','min',60],['h','Hours (h)','Hours','h',3600],['d','Days (d)','Days','d',86400],['w','Weeks (wk)','Weeks','wk',604800],['mo','Months (mo)','Months','mo',2629746],['y','Years (yr)','Years','yr',31556952]],
+  pressure:[['pa','Pascals (Pa)','Pascals','Pa',1],['kpa','Kilopascals (kPa)','Kilopascals','kPa',1000],['mpa','Megapascals (MPa)','Megapascals','MPa',1e6],['bar','Bar (bar)','Bar','bar',1e5],['mbar','Millibar (mbar)','Millibar','mbar',100],['atm','Atmospheres (atm)','Atmospheres','atm',101325],['psi','Pounds/sq inch (psi)','PSI','psi',6894.75729],['torr','Torr / mmHg (mmHg)','mmHg','mmHg',133.322368]],
+  energy:[['j','Joules (J)','Joules','J',1],['kj','Kilojoules (kJ)','Kilojoules','kJ',1000],['cal','Calories (cal)','Calories','cal',4.184],['kcal','Kilocalories (kcal)','Kilocalories','kcal',4184],['wh','Watt-hours (Wh)','Watt-hours','Wh',3600],['kwh','Kilowatt-hours (kWh)','Kilowatt-hours','kWh',3.6e6],['btu','British Thermal Units (BTU)','BTU','BTU',1055.05585],['ev','Electronvolts (eV)','Electronvolts','eV',1.602176634e-19]],
+  power:[['w','Watts (W)','Watts','W',1],['kw','Kilowatts (kW)','Kilowatts','kW',1000],['mw','Megawatts (MW)','Megawatts','MW',1e6],['hp','Horsepower mechanical (hp)','Horsepower','hp',745.699872],['hpm','Metric Horsepower (PS)','Metric HP','PS',735.49875],['btuh','BTU per hour (BTU/h)','BTU/hour','BTU/h',0.29307107]],
+  force:[['n','Newtons (N)','Newtons','N',1],['kn','Kilonewtons (kN)','Kilonewtons','kN',1000],['dyn','Dynes (dyn)','Dynes','dyn',1e-5],['kgf','Kilogram-force (kgf)','Kilogram-force','kgf',9.80665],['lbf','Pound-force (lbf)','Pound-force','lbf',4.44822162]],
+  angle:[['deg','Degrees (°)','Degrees','°',1],['rad','Radians (rad)','Radians','rad',57.29577951308232],['grad','Gradians (grad)','Gradians','grad',0.9],['arcmin','Arcminutes (′)','Arcminutes','′',1/60],['arcsec','Arcseconds (″)','Arcseconds','″',1/3600],['turn','Turns / Revolutions (rev)','Revolutions','rev',360]],
+  frequency:[['hz','Hertz (Hz)','Hertz','Hz',1],['khz','Kilohertz (kHz)','Kilohertz','kHz',1e3],['mhz','Megahertz (MHz)','Megahertz','MHz',1e6],['ghz','Gigahertz (GHz)','Gigahertz','GHz',1e9],['rpm','Revolutions/min (RPM)','RPM','RPM',1/60]],
+  fuel:[['kml','Kilometres per litre (km/L)','km per Litre','km/L'],['mpg','Miles per US gallon (mpg)','Miles/Gal (US)','mpg'],['mpguk','Miles per UK gallon (mpg UK)','Miles/Gal (UK)','mpg UK'],['l100','Litres per 100 km (L/100km)','Litres/100km','L/100km']],
+  density:[['kgm3','kg per cubic metre (kg/m³)','kg/m³','kg/m³',1],['gcm3','g per cubic cm (g/cm³)','g/cm³','g/cm³',1000],['kgl','kg per litre (kg/L)','kg/L','kg/L',1000],['lbft3','lb per cubic foot (lb/ft³)','lb/ft³','lb/ft³',16.0184634],['lbgal','lb per US gallon (lb/gal)','lb/gal','lb/gal',119.826427]]
+};
+const DEF={
+  area:['ac','m2'],length:['in','cm'],temp:['F','C'],volume:['usgal','L'],
+  mass:['lb','kg'],data:['KB','MB'],speed:['mps','kmh'],time:['s','h'],
+  pressure:['bar','psi'],energy:['kcal','kj'],power:['kw','hp'],force:['n','kgf'],
+  angle:['deg','rad'],frequency:['mhz','khz'],fuel:['kml','l100'],density:['gcm3','kgm3']
+};
+/* ---- 30 extra converter tabs (same style as the others) ---- */
+const mk=a=>a.map(([i,n,s,f])=>[i,n+' ('+s+')',n,s,f]);
+cats.push(['accel','Acceleration'],['angvel','Angular speed'],['torque','Torque'],['flow','Flow rate'],['current','Current'],['voltage','Voltage'],['resist','Resistance'],['charge','Charge'],['capac','Capacitance'],['induct','Inductance'],
+  ['magd','Flux density'],['lux','Illuminance'],['visc','Viscosity'],['kvisc','Kinematic visc.'],['drate','Data rate'],['thermal','Conductivity'],['land','Land (India)'],['inum','Indian numbers'],['typo','Typography'],['pace','Pace'],
+  ['rdose','Radiation dose'],['activity','Radioactivity'],['adens','Area density'],['conc','Concentration'],['sheat','Specific heat'],['astro','Astronomy'],['jewel','Jewellery'],['flux','Magnetic flux'],['cond','Conductance'],['stens','Surface tension']);
+Object.assign(UD,{
+  accel:mk([['mps2','Metres/second²','m/s²',1],['g','Standard gravity','g',9.80665],['fps2','Feet/second²','ft/s²',.3048],['gal','Gal (cm/s²)','Gal',.01],['kmhs','Km/h per second','km/h/s',1/3.6],['ips2','Inches/second²','in/s²',.0254]]),
+  angvel:mk([['rads','Radians/second','rad/s',1],['degs','Degrees/second','°/s',Math.PI/180],['rpm','Revolutions/minute','rpm',Math.PI/30],['rps','Revolutions/second','rps',2*Math.PI],['radmin','Radians/minute','rad/min',1/60]]),
+  torque:mk([['nm','Newton-metres','N·m',1],['knm','Kilonewton-metres','kN·m',1000],['ncm','Newton-centimetres','N·cm',.01],['kgfm','Kilogram-force metres','kgf·m',9.80665],['lbfft','Pound-force feet','lbf·ft',1.3558179483],['lbfin','Pound-force inches','lbf·in',.112984829],['ozfin','Ounce-force inches','ozf·in',.0070615518],['dyncm','Dyne-centimetres','dyn·cm',1e-7]]),
+  flow:mk([['ls','Litres/second','L/s',1],['lmin','Litres/minute','L/min',1/60],['lh','Litres/hour','L/h',1/3600],['mlmin','Millilitres/minute','mL/min',1/60000],['m3s','Cubic metres/second','m³/s',1000],['m3min','Cubic metres/minute','m³/min',1000/60],['m3h','Cubic metres/hour','m³/h',1/3.6],['gpm','US gallons/minute','gal/min',.0630901964],['ukgpm','UK gallons/minute','UK gal/min',.0757681667],['cfm','Cubic feet/minute','ft³/min',.4719474432],['cfs','Cubic feet/second','ft³/s',28.316846592]]),
+  current:mk([['A','Amperes','A',1],['mA','Milliamperes','mA',1e-3],['uA','Microamperes','µA',1e-6],['nA','Nanoamperes','nA',1e-9],['kA','Kiloamperes','kA',1e3]]),
+  voltage:mk([['V','Volts','V',1],['mV','Millivolts','mV',1e-3],['uV','Microvolts','µV',1e-6],['kV','Kilovolts','kV',1e3],['MV','Megavolts','MV',1e6]]),
+  resist:mk([['ohm','Ohms','Ω',1],['mohm','Milliohms','mΩ',1e-3],['kohm','Kilohms','kΩ',1e3],['Mohm','Megohms','MΩ',1e6],['Gohm','Gigohms','GΩ',1e9]]),
+  charge:mk([['C','Coulombs','C',1],['mC','Millicoulombs','mC',1e-3],['uC','Microcoulombs','µC',1e-6],['nC','Nanocoulombs','nC',1e-9],['mAh','Milliampere-hours','mAh',3.6],['Ah','Ampere-hours','Ah',3600],['e','Elementary charges','e',1.602176634e-19]]),
+  capac:mk([['F','Farads','F',1],['mF','Millifarads','mF',1e-3],['uF','Microfarads','µF',1e-6],['nF','Nanofarads','nF',1e-9],['pF','Picofarads','pF',1e-12]]),
+  induct:mk([['H','Henries','H',1],['mH','Millihenries','mH',1e-3],['uH','Microhenries','µH',1e-6],['nH','Nanohenries','nH',1e-9]]),
+  magd:mk([['T','Teslas','T',1],['mT','Millitesla','mT',1e-3],['uT','Microtesla','µT',1e-6],['nT','Nanotesla','nT',1e-9],['G','Gauss','G',1e-4],['mG','Milligauss','mG',1e-7]]),
+  lux:mk([['lux','Lux','lx',1],['klux','Kilolux','klx',1e3],['fc','Foot-candles','fc',10.7639104167],['phot','Phot','ph',1e4],['nox','Nox','nx',1e-3]]),
+  visc:mk([['Pas','Pascal-seconds','Pa·s',1],['mPas','Millipascal-seconds','mPa·s',1e-3],['cP','Centipoise','cP',1e-3],['P','Poise','P',.1],['kgfs','Kgf·s per m²','kgf·s/m²',9.80665],['lbfts','Pound per foot-second','lb/(ft·s)',1.4881639436]]),
+  kvisc:mk([['m2s','Square metres/second','m²/s',1],['m2h','Square metres/hour','m²/h',1/3600],['St','Stokes','cm²/s',1e-4],['cSt','Centistokes','mm²/s',1e-6],['ft2s','Square feet/second','ft²/s',.09290304],['in2s','Square inches/second','in²/s',6.4516e-4]]),
+  drate:mk([['bps','Bits/second','bit/s',1],['kbps','Kilobits/second','kbit/s',1e3],['Mbps','Megabits/second','Mbit/s',1e6],['Gbps','Gigabits/second','Gbit/s',1e9],['Bps','Bytes/second','B/s',8],['KBps','Kilobytes/second','KB/s',8e3],['MBps','Megabytes/second','MB/s',8e6],['GBps','Gigabytes/second','GB/s',8e9]]),
+  thermal:mk([['wmk','Watts/(metre·kelvin)','W/(m·K)',1],['kwmk','Kilowatts/(metre·kelvin)','kW/(m·K)',1000],['wcmk','Watts/(cm·kelvin)','W/(cm·K)',100],['kcal','Kilocalories/(hour·m·°C)','kcal/(h·m·°C)',1.163],['cal','Calories/(s·cm·°C)','cal/(s·cm·°C)',418.4],['btu','BTU/(hour·ft·°F)','BTU/(h·ft·°F)',1.7307346]]),
+  land:mk([['sqm','Square metres','m²',1],['sqft','Square feet','sq ft',.09290304],['gaj','Square yards (Gaj)','yd²',.83612736],['marla','Marla','marla',25.2928526],['guntha','Guntha','guntha',101.17141056],['ground','Ground','ground',222.967296],['cent','Cent','cent',40.468564224],['kanal','Kanal','kanal',505.857642],['acre','Acres','ac',4046.8564224],['ha','Hectares','ha',10000]]),
+  inum:mk([['one','Ones','ones',1],['hund','Hundred','hundred',100],['thou','Thousand','K',1e3],['lakh','Lakh','L',1e5],['mil','Million','M',1e6],['crore','Crore','Cr',1e7],['arab','Arab','Arab',1e9],['bil','Billion','B',1e9],['kharab','Kharab','Kharab',1e11],['tril','Trillion','T',1e12]]),
+  typo:mk([['px','Pixels (CSS)','px',1],['pt','Points','pt',96/72],['pica','Picas','pc',16],['em','Em / rem (16px)','em',16],['in','Inches','in',96],['cm','Centimetres','cm',96/2.54],['mm','Millimetres','mm',96/25.4]]),
+  pace:[['minkm','Minutes per km (min/km)','Min per km','min/km'],['minmi','Minutes per mile (min/mi)','Min per mile','min/mi'],['kmh','Kilometres per hour (km/h)','Kilometres per hour','km/h'],['mph','Miles per hour (mph)','Miles per hour','mph'],['ms','Metres per second (m/s)','Metres per second','m/s']],
+  rdose:mk([['Gy','Gray','Gy',1],['mGy','Milligray','mGy',1e-3],['rad','Rad','rad',.01],['Sv','Sievert','Sv',1],['mSv','Millisievert','mSv',1e-3],['uSv','Microsievert','µSv',1e-6],['rem','Rem','rem',.01]]),
+  activity:mk([['Bq','Becquerel','Bq',1],['kBq','Kilobecquerel','kBq',1e3],['MBq','Megabecquerel','MBq',1e6],['GBq','Gigabecquerel','GBq',1e9],['dpm','Disintegrations/minute','dpm',1/60],['uCi','Microcurie','µCi',3.7e4],['mCi','Millicurie','mCi',3.7e7],['Ci','Curie','Ci',3.7e10]]),
+  adens:mk([['kgm2','Kilograms/m²','kg/m²',1],['gm2','Grams/m² (GSM)','g/m²',1e-3],['gcm2','Grams/cm²','g/cm²',10],['ozyd2','Ounces/yd²','oz/yd²',.0339057],['lbft2','Pounds/ft²','lb/ft²',4.88242764],['kgha','Kilograms/hectare','kg/ha',1e-4],['tha','Tonnes/hectare','t/ha',.1]]),
+  conc:mk([['frac','Fraction','ratio',1],['pct','Percent','%',.01],['pmil','Per mille','‰',1e-3],['ppm','Parts per million','ppm',1e-6],['ppb','Parts per billion','ppb',1e-9],['mgl','Milligrams/litre (water)','mg/L',1e-6],['gl','Grams/litre (water)','g/L',1e-3]]),
+  sheat:mk([['jkgk','Joules/(kg·K)','J/(kg·K)',1],['kjkgk','Kilojoules/(kg·K)','kJ/(kg·K)',1000],['jgk','Joules/(g·K)','J/(g·K)',1000],['calgc','Calories/(g·°C)','cal/(g·°C)',4184],['btulbf','BTU/(lb·°F)','BTU/(lb·°F)',4186.8]]),
+  astro:mk([['m','Metres','m',1],['km','Kilometres','km',1e3],['mi','Miles','mi',1609.344],['ls','Light-seconds','ls',299792458],['lm','Light-minutes','lmin',1.798754748e10],['au','Astronomical units','AU',1.495978707e11],['ly','Light-years','ly',9.4607304725808e15],['pc','Parsecs','pc',3.0856775814914e16],['kpc','Kiloparsecs','kpc',3.0856775814914e19],['Mpc','Megaparsecs','Mpc',3.0856775814914e22]]),
+  jewel:mk([['g','Grams','g',1],['mg','Milligrams','mg',1e-3],['ct','Carats','ct',.2],['ratti','Ratti','ratti',.121497],['masha','Masha','masha',.97],['tola','Tola','tola',11.6638038],['dwt','Pennyweight','dwt',1.55517384],['ozt','Troy ounces','oz t',31.1034768],['oz','Ounces','oz',28.349523125],['kg','Kilograms','kg',1000]]),
+  flux:mk([['Wb','Webers','Wb',1],['mWb','Milliwebers','mWb',1e-3],['uWb','Microwebers','µWb',1e-6],['nWb','Nanowebers','nWb',1e-9],['Mx','Maxwells','Mx',1e-8]]),
+  cond:mk([['S','Siemens','S',1],['kS','Kilosiemens','kS',1e3],['mS','Millisiemens','mS',1e-3],['uS','Microsiemens','µS',1e-6],['nS','Nanosiemens','nS',1e-9],['mho','Mho','℧',1]]),
+  stens:mk([['Nm','Newtons/metre','N/m',1],['mNm','Millinewtons/metre','mN/m',1e-3],['dyn','Dynes/centimetre','dyn/cm',1e-3],['kgfm','Kgf/metre','kgf/m',9.80665],['lbfft','Pound-force/foot','lbf/ft',14.5939029],['lbfin','Pound-force/inch','lbf/in',175.126835]])
+});
+Object.assign(DEF,{accel:['g','mps2'],angvel:['rpm','rads'],torque:['kgfm','nm'],flow:['gpm','lmin'],current:['mA','A'],voltage:['V','mV'],resist:['kohm','ohm'],charge:['mAh','C'],capac:['uF','nF'],induct:['mH','H'],
+  magd:['T','G'],lux:['fc','lux'],visc:['cP','Pas'],kvisc:['cSt','m2s'],drate:['Mbps','MBps'],thermal:['wmk','btu'],land:['acre','sqft'],inum:['lakh','thou'],typo:['pt','px'],pace:['minkm','kmh'],
+  rdose:['rem','Sv'],activity:['Ci','Bq'],adens:['gm2','kgm2'],conc:['ppm','pct'],sheat:['calgc','kjkgk'],astro:['ly','km'],jewel:['tola','g'],flux:['Mx','Wb'],cond:['mS','S'],stens:['dyn','Nm']});
+/* ---- 60 more converter tabs (some use formula pairs [toBase, fromBase]) ---- */
+const L10=Math.log10,L2=Math.log2,R2=Math.SQRT2;
+cats.push(['sene','Specific energy'],['edens','Energy density'],['hflux','Heat flux'],['htc','Heat transfer'],['entropy','Entropy'],['moi','Inertia'],['aacc','Angular accel.'],['mflow','Mass flow'],['lden','Linear density'],['lint','Luminous int.'],
+  ['lum','Luminance'],['lpg','LPG cylinder'],['rexp','Exposure'],['efield','Electric field'],['econd','Elec. conductivity'],['resv','Resistivity'],['hfield','Magnetic field'],['cdens','Current density'],['rfp','RF power'],['dbr','Decibel'],
+  ['evef','EV efficiency'],['ltime','Long time'],['ftime','Fast time'],['spec','Wavelength'],['ph','pH'],['quake','Earthquake'],['wind','Wind'],['gluc','Glucose'],['chol','Cholesterol'],['tdiff','Temp. difference'],
+  ['texp','Thermal expansion'],['molc','Molarity'],['amt','Substance'],['svol','Specific volume'],['naut','Nautical'],['iwt','Weight (India)'],['count','Counting'],['slope','Slope'],['gold','Gold purity'],['dusage','Data usage'],
+  ['mom','Momentum'],['insol','Insolation'],['yield','Crop yield'],['rain','Rainfall'],['resvol','Reservoir'],['hb','Haemoglobin'],['creat','Creatinine'],['cook','Cooking'],['sint','Sound intensity'],['sprs','Sound pressure'],
+  ['ev','Exposure value'],['ppi','Print resolution'],['mils','Angle (mils)'],['awg','Wire gauge'],['music','Music pitch'],['tempo','Tempo'],['cvol','Construction'],['acv','AC voltage'],['pden','Population'],['tempx','Temp (historic)']);
+Object.assign(UD,{
+  sene:mk([['jkg','Joules/kg','J/kg',1],['kjkg','Kilojoules/kg','kJ/kg',1e3],['mjkg','Megajoules/kg','MJ/kg',1e6],['kcalkg','Kilocalories/kg','kcal/kg',4184],['whkg','Watt-hours/kg','Wh/kg',3600],['kwhkg','Kilowatt-hours/kg','kWh/kg',3.6e6],['btulb','BTU/pound','BTU/lb',2326]]),
+  edens:mk([['jm3','Joules/m³','J/m³',1],['kjm3','Kilojoules/m³','kJ/m³',1e3],['mjm3','Megajoules/m³','MJ/m³',1e6],['jl','Joules/litre','J/L',1e3],['kwhm3','Kilowatt-hours/m³','kWh/m³',3.6e6],['kcalm3','Kilocalories/m³','kcal/m³',4184],['btuft3','BTU/ft³','BTU/ft³',37258.9458]]),
+  hflux:mk([['wm2','Watts/m²','W/m²',1],['kwm2','Kilowatts/m²','kW/m²',1e3],['wcm2','Watts/cm²','W/cm²',1e4],['kcalhm2','Kilocalories/(h·m²)','kcal/(h·m²)',1.163],['btu','BTU/(h·ft²)','BTU/(h·ft²)',3.15459075],['calscm2','Calories/(s·cm²)','cal/(s·cm²)',41840]]),
+  htc:mk([['wm2k','Watts/(m²·K)','W/(m²·K)',1],['kwm2k','Kilowatts/(m²·K)','kW/(m²·K)',1e3],['wcm2k','Watts/(cm²·K)','W/(cm²·K)',1e4],['kcal','Kilocalories/(h·m²·°C)','kcal/(h·m²·°C)',1.163],['btu','BTU/(h·ft²·°F)','BTU/(h·ft²·°F)',5.678263],['cal','Calories/(s·cm²·°C)','cal/(s·cm²·°C)',41840]]),
+  entropy:mk([['jk','Joules/kelvin','J/K',1],['kjk','Kilojoules/kelvin','kJ/K',1e3],['calk','Calories/kelvin','cal/K',4.184],['kcalk','Kilocalories/kelvin','kcal/K',4184],['btur','BTU/°Rankine','BTU/°R',1899.100535],['evk','Electronvolts/kelvin','eV/K',1.602176634e-19]]),
+  moi:mk([['kgm2','Kilogram·m²','kg·m²',1],['kgcm2','Kilogram·cm²','kg·cm²',1e-4],['gcm2','Gram·cm²','g·cm²',1e-7],['lbft2','Pound·ft²','lb·ft²',.0421401101],['lbin2','Pound·in²','lb·in²',2.92639653e-4],['ozin2','Ounce·in²','oz·in²',1.8289977e-5],['slugft2','Slug·ft²','slug·ft²',1.3558179483]]),
+  aacc:mk([['rads2','Radians/second²','rad/s²',1],['degs2','Degrees/second²','°/s²',Math.PI/180],['revs2','Revolutions/second²','rev/s²',2*Math.PI],['rpms','RPM per second','rpm/s',Math.PI/30],['revmin2','Revolutions/minute²','rev/min²',2*Math.PI/3600]]),
+  mflow:mk([['kgs','Kilograms/second','kg/s',1],['gs','Grams/second','g/s',1e-3],['kgmin','Kilograms/minute','kg/min',1/60],['kgh','Kilograms/hour','kg/h',1/3600],['th','Tonnes/hour','t/h',1000/3600],['lbs','Pounds/second','lb/s',.45359237],['lbmin','Pounds/minute','lb/min',.45359237/60],['lbh','Pounds/hour','lb/h',.45359237/3600]]),
+  lden:mk([['kgm','Kilograms/metre','kg/m',1],['gm','Grams/metre','g/m',1e-3],['mgm','Milligrams/metre','mg/m',1e-6],['gcm','Grams/centimetre','g/cm',.1],['lbft','Pounds/foot','lb/ft',1.48816394],['lbin','Pounds/inch','lb/in',17.8579673],['tex','Tex','tex',1e-6],['dtex','Decitex','dtex',1e-7],['den','Denier','den',1/9e6]]),
+  lint:mk([['cd','Candela','cd',1],['mcd','Millicandela','mcd',1e-3],['kcd','Kilocandela','kcd',1e3],['cp','Candlepower (intl.)','cp',.981],['hef','Hefner candle','HK',.903]]),
+  lum:mk([['nit','Candela/m² (nit)','cd/m²',1],['kcdm2','Kilocandela/m²','kcd/m²',1e3],['cdcm2','Candela/cm² (stilb)','cd/cm²',1e4],['cdft2','Candela/ft²','cd/ft²',10.7639104],['lamb','Lambert','L',3183.09886],['mlamb','Millilambert','mL',3.18309886],['ftl','Foot-lambert','fL',3.42625909]]),
+  lpg:mk([['kg','Kilograms','kg',1],['g','Grams','g',1e-3],['lb','Pounds','lb',.45359237],['c5','5 kg cylinders','cyl 5kg',5],['c142','14.2 kg cylinders','cyl 14.2kg',14.2],['c19','19 kg cylinders','cyl 19kg',19],['c475','47.5 kg cylinders','cyl 47.5kg',47.5]]),
+  rexp:mk([['ckg','Coulombs/kg','C/kg',1],['mckg','Millicoulombs/kg','mC/kg',1e-3],['uckg','Microcoulombs/kg','µC/kg',1e-6],['R','Roentgen','R',2.58e-4],['mR','Milliroentgen','mR',2.58e-7],['uR','Microroentgen','µR',2.58e-10]]),
+  efield:mk([['vm','Volts/metre','V/m',1],['mvm','Millivolts/metre','mV/m',1e-3],['uvm','Microvolts/metre','µV/m',1e-6],['kvm','Kilovolts/metre','kV/m',1e3],['mvm2','Megavolts/metre','MV/m',1e6],['vcm','Volts/centimetre','V/cm',100],['kvcm','Kilovolts/centimetre','kV/cm',1e5],['vin','Volts/inch','V/in',39.3700787]]),
+  econd:mk([['sm','Siemens/metre','S/m',1],['msm','Millisiemens/metre','mS/m',1e-3],['usm','Microsiemens/metre','µS/m',1e-6],['uscm','Microsiemens/cm','µS/cm',1e-4],['mscm','Millisiemens/cm','mS/cm',.1],['scm','Siemens/cm','S/cm',100]]),
+  resv:mk([['ohmm','Ohm·metre','Ω·m',1],['ohmcm','Ohm·centimetre','Ω·cm',.01],['mohmcm','Milliohm·cm','mΩ·cm',1e-5],['uohmcm','Microohm·cm','µΩ·cm',1e-8],['uohmm','Microohm·metre','µΩ·m',1e-6],['ohmmm2','Ohm·mm²/m','Ω·mm²/m',1e-6],['ohmin','Ohm·inch','Ω·in',.0254]]),
+  hfield:mk([['am','Amperes/metre','A/m',1],['kam','Kiloamperes/metre','kA/m',1e3],['acm','Amperes/centimetre','A/cm',100],['ain','Amperes/inch','A/in',39.3700787],['oe','Oersted','Oe',79.5774715],['moe','Milli-oersted','mOe',.0795774715]]),
+  cdens:mk([['am2','Amperes/m²','A/m²',1],['kam2','Kiloamperes/m²','kA/m²',1e3],['mAcm2','Milliamperes/cm²','mA/cm²',10],['acm2','Amperes/cm²','A/cm²',1e4],['amm2','Amperes/mm²','A/mm²',1e6],['ain2','Amperes/in²','A/in²',1550.0031]]),
+  rfp:mk([['w','Watts','W',1],['kw','Kilowatts','kW',1e3],['mw','Milliwatts','mW',1e-3],['uw','Microwatts','µW',1e-6],['dbm','Decibel-milliwatts','dBm',[x=>1e-3*10**(x/10),y=>10*L10(y/1e-3)]],['dbw','Decibel-watts','dBW',[x=>10**(x/10),y=>10*L10(y)]]]),
+  dbr:mk([['pr','Power ratio','×',1],['ar','Amplitude (voltage) ratio','V/V',[x=>x*x,y=>Math.sqrt(y)]],['db','Decibels','dB',[x=>10**(x/10),y=>10*L10(y)]],['np','Nepers','Np',[x=>Math.exp(2*x),y=>Math.log(y)/2]],['bel','Bels','B',[x=>10**x,y=>L10(y)]]]),
+  evef:mk([['kmkwh','Kilometres/kWh','km/kWh',1],['mikwh','Miles/kWh','mi/kWh',1.609344],['mpge','Miles/gallon-equivalent','MPGe',1.609344/33.705],['whkm','Watt-hours/km','Wh/km',[x=>1000/x,y=>1000/y]],['whmi','Watt-hours/mile','Wh/mi',[x=>1609.344/x,y=>1609.344/y]],['kwh100','kWh/100 km','kWh/100km',[x=>100/x,y=>100/y]],['kwh100mi','kWh/100 miles','kWh/100mi',[x=>160.9344/x,y=>160.9344/y]]]),
+  ltime:mk([['hr','Hours','h',1/24],['day','Days','d',1],['week','Weeks','wk',7],['fort','Fortnights','fn',14],['lunar','Lunar months','lunar',29.530588853],['month','Months (avg)','mo',30.436875],['quarter','Quarters','qtr',91.310625],['year','Years','yr',365.2425],['leap','Leap years','leap',366],['decade','Decades','dec',3652.425],['century','Centuries','c',36524.25],['mill','Millennia','ka',365242.5]]),
+  ftime:mk([['ps','Picoseconds','ps',1e-12],['sved','Svedbergs','S',1e-13],['ns','Nanoseconds','ns',1e-9],['shake','Shakes','shake',1e-8],['us','Microseconds','µs',1e-6],['ms','Milliseconds','ms',1e-3],['s','Seconds','s',1]]),
+  spec:mk([['ev','Electronvolts','eV',1],['mev','Millielectronvolts','meV',1e-3],['kev','Kiloelectronvolts','keV',1e3],['nm','Wavelength nanometres','nm',[x=>1239.841984/x,y=>1239.841984/y]],['um','Wavelength micrometres','µm',[x=>1.239841984/x,y=>1.239841984/y]],['ang','Wavelength angstroms','Å',[x=>12398.41984/x,y=>12398.41984/y]],['thz','Frequency terahertz','THz',4.135667696e-3],['wn','Wavenumber','cm⁻¹',1.239841984e-4],['kjmol','Kilojoules/mole','kJ/mol',.01036427],['j','Joules','J',6.241509074e18]]),
+  ph:mk([['mol','Hydrogen ions mol/L','mol/L',1],['mmol','Hydrogen ions mmol/L','mmol/L',1e-3],['umol','Hydrogen ions µmol/L','µmol/L',1e-6],['nmol','Hydrogen ions nmol/L','nmol/L',1e-9],['ph','pH','pH',[x=>10**(-x),y=>-L10(y)]],['poh','pOH (at 25 °C)','pOH',[x=>10**(x-14),y=>14+L10(y)]]]),
+  quake:mk([['j','Joules','J',1],['kj','Kilojoules','kJ',1e3],['mj','Megajoules','MJ',1e6],['kwh','Kilowatt-hours','kWh',3.6e6],['kgtnt','Kilograms of TNT','kg TNT',4.184e6],['ttnt','Tonnes of TNT','t TNT',4.184e9],['kttnt','Kilotonnes of TNT','kt TNT',4.184e12],['mttnt','Megatonnes of TNT','Mt TNT',4.184e15],['mw','Moment magnitude','Mw',[x=>10**(1.5*x+4.8),y=>(L10(y)-4.8)/1.5]]]),
+  wind:mk([['ms','Metres/second','m/s',1],['kmh','Kilometres/hour','km/h',1/3.6],['mph','Miles/hour','mph',.44704],['kn','Knots','kn',.514444],['fps','Feet/second','ft/s',.3048],['bft','Beaufort scale','Bft',[x=>.836*Math.pow(x,1.5),y=>Math.pow(y/.836,2/3)]]]),
+  gluc:mk([['mmol','Millimoles/litre','mmol/L',1],['mgdl','Milligrams/decilitre','mg/dL',.0555062]]),
+  chol:mk([['mmol','Millimoles/litre','mmol/L',1],['mgdl','Milligrams/decilitre','mg/dL',.0258599]]),
+  tdiff:mk([['k','Kelvin','K',1],['c','Celsius','°C',1],['f','Fahrenheit','°F',5/9],['r','Rankine','°R',5/9]]),
+  texp:mk([['k','Per kelvin','1/K',1],['c','Per °C','1/°C',1],['f','Per °F','1/°F',1.8],['ppmk','ppm per kelvin','ppm/K',1e-6],['ppmf','ppm per °F','ppm/°F',1.8e-6]]),
+  molc:mk([['molm3','Moles/m³','mol/m³',1],['kmolm3','Kilomoles/m³','kmol/m³',1e3],['moll','Moles/litre','mol/L',1e3],['mmol','Millimoles/litre','mmol/L',1],['umol','Micromoles/litre','µmol/L',1e-3],['nmol','Nanomoles/litre','nmol/L',1e-6]]),
+  amt:mk([['mol','Moles','mol',1],['kmol','Kilomoles','kmol',1e3],['mmol','Millimoles','mmol',1e-3],['umol','Micromoles','µmol',1e-6],['lbmol','Pound-moles','lb-mol',453.59237],['part','Particles','particles',1/6.02214076e23]]),
+  svol:mk([['m3kg','Cubic metres/kg','m³/kg',1],['lkg','Litres/kg','L/kg',1e-3],['cm3g','Cubic cm/gram','cm³/g',1e-3],['ft3kg','Cubic feet/kg','ft³/kg',.028316846592],['ft3lb','Cubic feet/pound','ft³/lb',.0624279606]]),
+  naut:mk([['m','Metres','m',1],['km','Kilometres','km',1e3],['ft','Feet','ft',.3048],['yd','Yards','yd',.9144],['fathom','Fathoms','ftm',1.8288],['cable','Cables','cable',185.2],['nm','Nautical miles','NM',1852],['league','Nautical leagues','lg',5556]]),
+  iwt:mk([['g','Grams','g',1e-3],['kg','Kilograms','kg',1],['tola','Tola','tola',.0116638038],['chhatak','Chhatak','chhatak',.933104304/16],['pav','Pav (quarter seer)','pav',.933104304/4],['seer','Seer','seer',.933104304],['maund','Maund','maund',37.32417216],['quintal','Quintal','q',100],['tonne','Tonnes','t',1000]]),
+  count:mk([['pc','Pieces','pc',1],['pair','Pairs','pair',2],['dozen','Dozens','doz',12],['score','Scores','score',20],['quire','Quires','quire',25],['gross','Gross','gross',144],['ream','Reams','ream',500],['great','Great gross','gr gross',1728]]),
+  slope:mk([['pct','Grade percent','%',1],['permil','Per mille','‰',.1],['deg','Degrees','°',[x=>100*Math.tan(x*Math.PI/180),y=>Math.atan(y/100)*180/Math.PI]],['ratio','Run per 1 rise (1 : n)','1:n',[x=>100/x,y=>100/y]]]),
+  gold:mk([['kt','Karat','K',1/24],['pct','Percent','%',.01],['fine','Fineness (per 1000)','‰',.001],['frac','Fraction','ratio',1]]),
+  dusage:mk([['bps','Bits/second','bit/s',1],['kbps','Kilobits/second','kbit/s',1e3],['mbps','Megabits/second','Mbit/s',1e6],['mbh','Megabytes/hour','MB/h',8e6/3600],['gbh','Gigabytes/hour','GB/h',8e9/3600],['gbd','Gigabytes/day','GB/day',8e9/86400],['gbm','Gigabytes/month (30 d)','GB/mo',8e9/2592000],['tbm','Terabytes/month (30 d)','TB/mo',8e12/2592000]]),
+  mom:mk([['kgms','Kilogram·m/s','kg·m/s',1],['ns','Newton-seconds','N·s',1],['gcms','Gram·cm/s','g·cm/s',1e-5],['lbfts','Pound·ft/s','lb·ft/s',.138254954],['kgkmh','Kilogram·km/h','kg·km/h',1/3.6]]),
+  insol:mk([['jm2','Joules/m²','J/m²',1],['mjm2','Megajoules/m²','MJ/m²',1e6],['whm2','Watt-hours/m²','Wh/m²',3600],['kwhm2','Kilowatt-hours/m²','kWh/m²',3.6e6],['langley','Langley (cal/cm²)','Ly',41840],['btuft2','BTU/ft²','BTU/ft²',11356.5264]]),
+  yield:mk([['kgha','Kilograms/hectare','kg/ha',1],['qha','Quintals/hectare','q/ha',100],['tha','Tonnes/hectare','t/ha',1000],['kgacre','Kilograms/acre','kg/acre',2.47105381],['qacre','Quintals/acre','q/acre',247.105381],['tacre','Tonnes/acre','t/acre',2471.05381],['kgm2','Kilograms/m²','kg/m²',1e4]]),
+  rain:mk([['mm','Millimetres','mm',1],['cm','Centimetres','cm',10],['m','Metres','m',1000],['in','Inches','in',25.4],['lm2','Litres/m²','L/m²',1],['m3ha','Cubic metres/hectare','m³/ha',.1]]),
+  resvol:mk([['m3','Cubic metres','m³',1],['ml','Million litres','ML',1000],['mcm','Million cubic metres','MCM',1e6],['ham','Hectare-metres','ham',1e4],['tmc','Thousand million ft³','TMC',28316846.592],['acft','Acre-feet','ac·ft',1233.48183754752],['km3','Cubic kilometres','km³',1e9]]),
+  hb:mk([['gdl','Grams/decilitre','g/dL',1],['gl','Grams/litre','g/L',.1],['mgdl','Milligrams/decilitre','mg/dL',.001],['mmol','Millimoles/litre','mmol/L',1.6114]]),
+  creat:mk([['mgdl','Milligrams/decilitre','mg/dL',1],['umol','Micromoles/litre','µmol/L',.0113124],['mmol','Millimoles/litre','mmol/L',11.3124],['gl','Grams/litre','g/L',100]]),
+  cook:mk([['ml','Millilitres','mL',1],['tsp','Teaspoons (metric)','tsp',5],['dsp','Dessert spoons','dsp',10],['tbsp','Tablespoons (metric)','tbsp',15],['cup','Cups (metric)','cup',250],['l','Litres','L',1000],['floz','US fluid ounces','fl oz',29.5735296],['uscup','US cups','US cup',236.5882365]]),
+  sint:mk([['wm2','Watts/m²','W/m²',1],['mwm2','Milliwatts/m²','mW/m²',1e-3],['uwcm2','Microwatts/cm²','µW/cm²',.01],['mwcm2','Milliwatts/cm²','mW/cm²',10],['wcm2','Watts/cm²','W/cm²',1e4],['db','Decibels (re 1 pW/m²)','dB',[x=>1e-12*10**(x/10),y=>10*L10(y/1e-12)]]]),
+  sprs:mk([['pa','Pascals','Pa',1],['mpa','Millipascals','mPa',1e-3],['upa','Micropascals','µPa',1e-6],['ubar','Microbars','µbar',.1],['bar','Bars','bar',1e5],['dbspl','Decibels SPL (re 20 µPa)','dB SPL',[x=>2e-5*10**(x/20),y=>20*L10(y/2e-5)]]]),
+  ev:mk([['lux','Lux','lx',1],['klux','Kilolux','klx',1e3],['fc','Foot-candles','fc',10.7639104167],['ev','Exposure value (ISO 100)','EV',[x=>2.5*2**x,y=>L2(y/2.5)]]]),
+  ppi:mk([['ppi','Pixels/inch','ppi',1],['ppcm','Pixels/centimetre','ppcm',2.54],['dpmm','Dots/millimetre','dpmm',25.4]]),
+  mils:mk([['deg','Degrees','°',1],['natomil','NATO mils','mil',.05625],['warmil','Warsaw Pact mils','mil',.06],['grad','Gradians','grad',.9],['point','Compass points','pt',11.25],['hour','Hour angle','h',15],['turn','Turns','rev',360]]),
+  awg:mk([['mm','Millimetres','mm',1],['cm','Centimetres','cm',10],['in','Inches','in',25.4],['mil','Mils (thou)','mil',.0254],['awg','American Wire Gauge','AWG',[x=>.127*Math.pow(92,(36-x)/39),y=>36-39*Math.log(y/.127)/Math.log(92)]]]),
+  music:mk([['hz','Hertz','Hz',1],['khz','Kilohertz','kHz',1e3],['midi','MIDI note number (A4 = 440 Hz)','MIDI',[x=>440*2**((x-69)/12),y=>69+12*L2(y/440)]]]),
+  tempo:mk([['bpm','Beats/minute','bpm',1],['hz','Beats/second','Hz',60],['msb','Milliseconds/beat','ms',[x=>60000/x,y=>60000/y]],['sb','Seconds/beat','s',[x=>60/x,y=>60/y]]]),
+  cvol:mk([['m3','Cubic metres','m³',1],['l','Litres','L',1e-3],['ft3','Cubic feet (cft)','ft³',.028316846592],['brass','Brass (100 cft)','brass',2.8316846592],['yd3','Cubic yards','yd³',.764554857984]]),
+  acv:mk([['rms','RMS volts','V rms',1],['pk','Peak volts','V pk',1/R2],['pp','Peak-to-peak volts','V pp',1/(2*R2)],['avg','Average (rectified) volts','V avg',1.1107207345]]),
+  pden:mk([['km2','People/km²','/km²',1],['ha','People/hectare','/ha',100],['acre','People/acre','/acre',247.105381],['mi2','People/mi²','/mi²',.386102159],['m2','People/m²','/m²',1e6]]),
+  tempx:mk([['c','Celsius','°C',[x=>x,y=>y]],['k','Kelvin','K',[x=>x-273.15,y=>y+273.15]],['f','Fahrenheit','°F',[x=>(x-32)/1.8,y=>y*1.8+32]],['r','Rankine','°R',[x=>(x-491.67)/1.8,y=>(y+273.15)*1.8]],['reau','Réaumur','°Ré',[x=>x*1.25,y=>y*.8]],['del','Delisle','°De',[x=>100-x*2/3,y=>(100-y)*1.5]],['new','Newton','°N',[x=>x*100/33,y=>y*.33]],['rom','Rømer','°Rø',[x=>(x-7.5)*40/21,y=>y*21/40+7.5]]])
+});
+Object.assign(DEF,{sene:['kwhkg','mjkg'],edens:['kwhm3','mjm3'],hflux:['btu','wm2'],htc:['btu','wm2k'],entropy:['calk','jk'],moi:['lbft2','kgm2'],aacc:['revs2','rads2'],mflow:['kgh','gs'],lden:['den','tex'],lint:['cp','cd'],
+  lum:['ftl','nit'],lpg:['c142','kg'],rexp:['R','ckg'],efield:['vcm','vm'],econd:['uscm','sm'],resv:['uohmcm','ohmm'],hfield:['oe','am'],cdens:['amm2','am2'],rfp:['dbm','mw'],dbr:['db','pr'],
+  evef:['whkm','kmkwh'],ltime:['year','day'],ftime:['ms','ns'],spec:['nm','ev'],ph:['ph','mol'],quake:['mw','kttnt'],wind:['bft','kmh'],gluc:['mgdl','mmol'],chol:['mgdl','mmol'],tdiff:['f','c'],
+  texp:['ppmk','k'],molc:['mmol','moll'],amt:['mol','mmol'],svol:['ft3lb','m3kg'],naut:['nm','km'],iwt:['seer','kg'],count:['dozen','pc'],slope:['deg','pct'],gold:['kt','pct'],dusage:['mbps','gbh'],
+  mom:['kgms','gcms'],insol:['langley','kwhm2'],yield:['qacre','tha'],rain:['in','mm'],resvol:['tmc','mcm'],hb:['gl','gdl'],creat:['umol','mgdl'],cook:['cup','ml'],sint:['db','wm2'],sprs:['dbspl','pa'],
+  ev:['ev','lux'],ppi:['ppcm','ppi'],mils:['natomil','deg'],awg:['awg','mm'],music:['midi','hz'],tempo:['msb','bpm'],cvol:['brass','m3'],acv:['pk','rms'],pden:['ha','km2'],tempx:['reau','c']});
+const sel={};for(const k in DEF)sel[k]=[...DEF[k]];
+const st={cat:'length',act:'t',txt:'1',fresh:true,menu:null};
+const find=(c,id)=>UD[c].find(u=>u[0]===id);
+
+function conv(v,c,a,b){
+  if(a===b)return v;
+  if(c==='temp'){
+    let k=a==='C'?v:a==='F'?(v-32)*5/9:a==='K'?v-273.15:(v-491.67)*5/9;
+    return b==='C'?k:b==='F'?k*9/5+32:b==='K'?k+273.15:(k+273.15)*9/5;
+  }
+  if(c==='fuel'){
+    if(v===0)return 0;
+    let kml=a==='kml'?v:a==='mpg'?v*0.425143707:a==='mpguk'?v*0.35400619:100/v;
+    if(kml===0)return 0;
+    return b==='kml'?kml:b==='mpg'?kml/0.425143707:b==='mpguk'?kml/0.35400619:100/kml;
+  }
+  if(c==='pace'){
+    if(v===0)return 0;
+    let k=a==='kmh'?v:a==='mph'?v*1.609344:a==='ms'?v*3.6:a==='minkm'?60/v:96.56064/v;
+    if(k===0)return 0;
+    return b==='kmh'?k:b==='mph'?k/1.609344:b==='ms'?k/3.6:b==='minkm'?60/k:96.56064/k;
+  }
+  const A=find(c,a)[4],B=find(c,b)[4];
+  if(Array.isArray(A)||Array.isArray(B)){const base=Array.isArray(A)?A[0](v):v*A;return Array.isArray(B)?B[1](base):base/B}
+  return v*A/B;
+}
+const fmt=n=>!Number.isFinite(n)?'—':(n!==0&&(Math.abs(n)<1e-7||Math.abs(n)>=1e15))?Number(n.toPrecision(8)).toExponential().replace('e+','e'):Number(n.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:10});
+const plain=n=>Number.isFinite(n)?String(Number(n.toPrecision(12))):'0';
+
+const tabsEl=$('uTabs'),body=$('convBody'),pad=$('uPad');
+function tabs(){
+  tabsEl.innerHTML=cats.map(([id,n])=>`<button data-c="${id}" class="${id===st.cat?'on':''}">${n}</button>`).join('');
+  const activeBtn=tabsEl.querySelector('button.on');
+  if(activeBtn)activeBtn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}
+function pads(){
+  const neg=st.cat==='temp'||st.cat==='tdiff'||UD[st.cat].some(u=>Array.isArray(u[4]));
+  const keys=['7','8','9','C','4','5','6','⌫','1','2','3','↑','+/-','0','.','↓'];
+  pad.innerHTML=keys.map(k=>`<button data-p="${k}" class="${k==='C'||k==='⌫'?'clr':''} ${k==='↑'||k==='↓'?'arrow':''} ${k==='+/-'&&!neg?'dim':''}">${k}</button>`).join('');
+}
+function vals(){
+  let [a,b]=sel[st.cat],n=Number(st.txt)||0,top,bot;
+  if(st.act==='t'){top=n;bot=conv(n,st.cat,a,b)}else{bot=n;top=conv(n,st.cat,b,a)}
+  return{a,b,top,bot};
+}
+
+function render(){
+  tabs();pads();
+  const v=vals(),c=st.cat,row=(side,id,val)=>{
+    const u=find(c,id),shown=st.act===side?(st.txt||'0'):fmt(val);
+    return `<div class="crow${st.act===side?' act':''}"><button class="cu" data-m="${side}">${u[2]}</button><div class="cv" data-r="${side}"><span class="num">${shown}</span><small>${u[3]}</small></div>${st.menu===side?'<div class="umenu">'+UD[c].map(x=>`<div data-u="${x[0]}" class="${x[0]===id?'sel':''}"><span>${x[1]}</span>${x[0]===id?'<span>✓</span>':''}</div>`).join('')+'</div>':''}</div>`;
+  };
+  body.innerHTML=row('t',v.a,v.top)+row('b',v.b,v.bot);
+  pad.style.visibility=st.menu?'hidden':'visible';
+}
+
+tabsEl.onclick=e=>{
+  let b=e.target.closest('button[data-c]');if(!b)return;
+  st.cat=b.dataset.c;st.menu=null;st.act='t';st.txt='1';st.fresh=true;
+  render();
+};
+body.onclick=e=>{
+  e.stopPropagation();
+  let m=e.target.closest('[data-m]');if(m){st.menu=st.menu===m.dataset.m?null:m.dataset.m;render();return}
+  let u=e.target.closest('[data-u]');if(u){let i=st.menu==='t'?0:1;sel[st.cat][i]=u.dataset.u;st.menu=null;render();return}
+  let r=e.target.closest('[data-r]');if(r){let side=r.dataset.r;if(side!==st.act){let v=vals();st.txt=plain(side==='t'?v.top:v.bot);st.act=side}st.fresh=true;st.menu=null;render();return}
+  if(st.menu){st.menu=null;render()}
+};
+document.addEventListener('click',e=>{if(st.menu&&!e.target.closest('#convBody')){st.menu=null;render()}});
+pad.onclick=e=>{
+  let b=e.target.closest('button[data-p]');if(!b||b.classList.contains('dim'))return;let k=b.dataset.p;st.menu=null;
+  if(k==='↑'||k==='↓'){let side=k==='↑'?'t':'b';if(side!==st.act){let v=vals();st.txt=plain(side==='t'?v.top:v.bot);st.act=side}st.fresh=true;render();return}
+  let cur=st.txt,fresh=st.fresh;
+  if(/^[0-9]$/.test(k)){cur=(fresh||cur==='0')?k:cur+k}
+  else if(k==='.'){if(fresh)cur='0.';else if(!cur.includes('.'))cur=(cur||'0')+'.'}
+  else if(k==='C'){cur='0'}
+  else if(k==='⌫'){cur=cur.slice(0,-1)||'0';if(cur==='-')cur='0'}
+  else if(k==='+/-'){if(st.cat!=='temp')return;cur=cur.startsWith('-')?cur.slice(1):(cur==='0'?'-':'-'+cur)}
+  if(cur.length>16)return;st.fresh=false;st.txt=cur;render();
+};
+
+render();
+})();
+
+show();
+</script></body></html>
