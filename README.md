@@ -5,7 +5,7 @@ Hupendra Pawar 3D Calculator
 
 A sleek, 3D-style calculator built with HTML, CSS and JavaScript. Ye mobile aur computer dono par easily chalta hai, aur iske liye koi installation nahi karna padta. Bas live link kholiye aur calculation shuru kijiye.
 
-Live Link: hupendrapawar04-bot.github.io/Calculator-/
+Live Link: https://hupendrapawar04-bot.github.io/Calculator-/
 
 Introduction
 
